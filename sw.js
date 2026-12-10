@@ -1,6 +1,6 @@
 /* Fresatura TORMECC - funzionamento offline.
    Cambia VERSIONE ogni volta che aggiorni i file, così i telefoni scaricano la nuova versione. */
-const VERSIONE = 'fresatura-v2';
+const VERSIONE = 'fresatura-v3';
 const FILE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-180.png'];
 
 self.addEventListener('install', e => {
