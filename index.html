@@ -9,6 +9,9 @@
 <meta name="theme-color" content="#0b0c0c">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fresatura">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -48,6 +51,9 @@ h1{font-weight:600;font-size:clamp(28px,4vw,42px);line-height:1.05;margin:0 0 4p
 <p class="sub">Materiale e utensile danno Vc e avanzamento di partenza, dalle tabelle TORMECC; il calcolatore restituisce giri e avanzamento entro i giri massimi della macchina.</p></div>
 <button id="inst" type="button" hidden>Installa come app</button>
 </header>
+<style>header{padding-top:max(14px,env(safe-area-inset-top))!important}#ios{display:block;line-height:1.6;margin:12px max(4vw,14px) 0;padding:10px 12px;border:1px solid #65a346;border-radius:10px;background:var(--card);font-size:15px}#ios button{float:right;margin-left:8px;min-height:36px;padding:2px 10px}#ios svg{vertical-align:-3px}#ios[hidden]{display:none}</style>
+<div id="ios" hidden><b>Installa su iPhone:</b> tocca Condividi <svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true"><path d="M8 1v11M4 5l4-4 4 4M2 9v8h12V9" fill="none" stroke="currentColor" stroke-width="1.6"/></svg> e poi <b>Aggiungi alla schermata Home</b>.<button type="button" id="iosx" aria-label="Chiudi">✕</button></div>
+
 
 <style>
 main{max-width:1240px;margin:auto;padding:24px max(5vw,16px) 48px}
@@ -338,6 +344,10 @@ let dp=null;const ib=$('inst');
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;ib.hidden=false});
 ib.onclick=async()=>{if(!dp)return;dp.prompt();await dp.userChoice.catch(()=>{});dp=null;ib.hidden=true};
 addEventListener('appinstalled',()=>{ib.hidden=true});
+const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),inApp=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+let iosNo=false;try{iosNo=localStorage.getItem('fr2-iosx')==='1'}catch(e){}
+if(iOS&&!inApp&&!iosNo)$('ios').hidden=false;
+$('iosx').onclick=()=>{$('ios').hidden=true;try{localStorage.setItem('fr2-iosx','1')}catch(e){}};
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 </script>
